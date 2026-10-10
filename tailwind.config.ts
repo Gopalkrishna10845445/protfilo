@@ -21,11 +21,19 @@ const config: Config = {
           primary: "var(--text-primary, #F3F4F6)",
           secondary: "var(--text-secondary, #9FA4B2)",
           muted: "var(--text-muted, #5E6373)",
+          inverse: "var(--text-inverse, #08090C)",
         },
         accent: {
           image: "var(--accent-image, #00F0FF)",
           product: "var(--accent-product, #FF6622)",
           catalyst: "var(--accent-catalyst, #A855F7)",
+          active: "var(--active-accent, #00F0FF)",
+        },
+        status: {
+          success: "var(--status-success, #10B981)",
+          warning: "var(--status-warning, #F59E0B)",
+          error: "var(--status-error, #EF4444)",
+          demo: "var(--status-demo, #6366F1)",
         },
         border: {
           subtle: "var(--border-subtle, rgba(255, 255, 255, 0.08))",
