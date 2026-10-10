@@ -243,6 +243,16 @@ export function CrucibleCanvas({
 
                   <button
                     type="button"
+                    onClick={() => onRefinePrompt(`${result.prompt}, variation perspective, alternative dramatic framing`)}
+                    className="flex items-center space-x-1.5 rounded-xl border border-border-subtle bg-surface-panel/80 px-3 py-2 text-xs font-medium text-atelier-secondary transition-all hover:border-border-medium hover:text-atelier-primary backdrop-blur-md"
+                    title="Generate Stylistic Variation"
+                  >
+                    <Sparkles className="h-3.5 w-3.5" />
+                    <span className="hidden sm:inline">Variation</span>
+                  </button>
+
+                  <button
+                    type="button"
                     onClick={() => onRefinePrompt(result.prompt)}
                     className="flex items-center space-x-1.5 rounded-xl border border-border-subtle bg-surface-panel/80 px-3 py-2 text-xs font-medium text-atelier-secondary transition-all hover:border-border-medium hover:text-atelier-primary backdrop-blur-md"
                     title="Refine Prompt in Composer"

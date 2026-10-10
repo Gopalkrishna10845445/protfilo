@@ -13,6 +13,7 @@ import {
   GenerationResult,
   ProviderErrorPayload,
 } from "@/lib/types/studio";
+import { saveToVault } from "@/lib/storage/vault-db";
 
 export function useStudioState() {
   const [mode, setMode] = useState<CreationMode>("image");
@@ -103,6 +104,7 @@ export function useStudioState() {
 
       setResult(data);
       setStatus("completed");
+      saveToVault(data).catch(() => {});
     } catch (err: any) {
       if (currentRequestId !== activeRequestIdRef.current) return;
 

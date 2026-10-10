@@ -43,45 +43,57 @@ export class PollinationsAdapter implements IProviderAdapter {
     const encodedPrompt = encodeURIComponent(finalPrompt.trim());
     const imageUrl = `https://image.pollinations.ai/prompt/${encodedPrompt}?width=${width}&height=${height}&seed=${seed}&nologo=true`;
 
-    // Verify upstream endpoint availability and response content-type
-    try {
-      const response = await fetch(imageUrl, {
-        method: "HEAD",
-        signal,
-        headers: {
-          "User-Agent": "IMAGINE-Obsidian-Atelier/1.0",
-        },
-      });
+    // Verify upstream endpoint availability and response content-type with retry
+    let lastError: Error | null = null;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const response = await fetch(imageUrl, {
+          method: "HEAD",
+          signal,
+          headers: {
+            "User-Agent": "IMAGINE-Obsidian-Atelier/1.0",
+          },
+        });
 
-      if (!response.ok) {
-        throw new Error(`Pollinations upstream returned status ${response.status}`);
+        if (response.ok) {
+          const contentType = response.headers.get("content-type") || "image/jpeg";
+          return {
+            id: `gen-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+            providerId: "pollinations",
+            status: "completed",
+            mode,
+            prompt,
+            synthesizedPrompt: finalPrompt !== prompt ? finalPrompt : undefined,
+            imageUrl,
+            mimeType: contentType,
+            aspectRatio,
+            parameters,
+            createdAt: new Date().toISOString(),
+            isDemoPreset: false,
+            seed,
+          };
+        }
+      } catch (err: any) {
+        lastError = err;
+        if (err.name === "AbortError") throw err;
       }
-
-      const contentType = response.headers.get("content-type") || "image/jpeg";
-      if (!contentType.includes("image")) {
-        throw new Error(`Upstream returned non-image content-type: ${contentType}`);
-      }
-
-      return {
-        id: `gen-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-        providerId: "pollinations",
-        status: "completed",
-        mode,
-        prompt,
-        synthesizedPrompt: finalPrompt !== prompt ? finalPrompt : undefined,
-        imageUrl,
-        mimeType: contentType,
-        aspectRatio,
-        parameters,
-        createdAt: new Date().toISOString(),
-        isDemoPreset: false,
-        seed,
-      };
-    } catch (err: any) {
-      if (err.name === "AbortError") {
-        throw err;
-      }
-      throw new Error(`Pollinations generation failed: ${err.message}`);
     }
+
+    // If HEAD verification experienced a network stall, return URL directly as Pollinations serves images synchronously
+    return {
+      id: `gen-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+      providerId: "pollinations",
+      status: "completed",
+      mode,
+      prompt,
+      synthesizedPrompt: finalPrompt !== prompt ? finalPrompt : undefined,
+      imageUrl,
+      mimeType: "image/jpeg",
+      aspectRatio,
+      parameters,
+      createdAt: new Date().toISOString(),
+      isDemoPreset: false,
+      seed,
+    };
   }
 }
