@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1344 768" width="1344" height="768">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#08090C"/>
+      <stop offset="50%" stop-color="#12141C"/>
+      <stop offset="100%" stop-color="#0E1015"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="60%" cy="40%" r="50%">
+      <stop offset="0%" stop-color="#00F0FF" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#08090C" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg)"/>
+  <rect width="100%" height="100%" fill="url(#grid)"/>
+  <circle cx="800" cy="300" r="320" fill="url(#glow)"/>
+  
+  <!-- Architectural Geometry -->
+  <polygon points="400,600 680,240 960,600" fill="none" stroke="rgba(0, 240, 255, 0.4)" stroke-width="2"/>
+  <polygon points="480,600 680,320 880,600" fill="rgba(255, 255, 255, 0.02)" stroke="rgba(255, 255, 255, 0.1)" stroke-width="1"/>
+  <circle cx="680" cy="240" r="12" fill="#00F0FF"/>
+  <line x1="200" y1="600" x2="1144" y2="600" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+
+  <!-- Showcase Metadata Overlay -->
+  <text x="64" y="96" fill="#00F0FF" font-family="monospace" font-size="14" letter-spacing="3">IMAGINE STUDIO SHOWCASE — AI IMAGES</text>
+  <text x="64" y="140" fill="#F3F4F6" font-family="serif" font-size="32" font-style="italic">Brutalist Lunar Observatory</text>
+  <text x="64" y="172" fill="#9FA4B2" font-family="sans-serif" font-size="14">Hasselblad 80mm f/2.8 • Aspect 16:9 • Seed 84920412</text>
+</svg>

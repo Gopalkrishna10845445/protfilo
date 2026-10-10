@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Surface Layers (The Obsidian Atelier Hierarchy) */
+  --surface-void: #08090C;
+  --surface-workbench: #0E1015;
+  --surface-panel: #16181F;
+  --surface-input: #1F222B;
+  --surface-modal: #262A36;
+
+  /* Borders & Dividers */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-medium: rgba(255, 255, 255, 0.16);
+  --border-strong: rgba(255, 255, 255, 0.28);
+
+  /* Typography Colors */
+  --text-primary: #F3F4F6;
+  --text-secondary: #9FA4B2;
+  --text-muted: #5E6373;
+  --text-inverse: #08090C;
+
+  /* Mode Accents */
+  --accent-image: #00F0FF;
+  --accent-product: #FF6622;
+  --accent-catalyst: #A855F7;
+
+  /* Status Colors */
+  --status-success: #10B981;
+  --status-warning: #F59E0B;
+  --status-error: #EF4444;
+  --status-demo: #6366F1;
+}
+
+body {
+  background-color: var(--surface-void);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
+}

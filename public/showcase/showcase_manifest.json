@@ -1,0 +1,83 @@
+{
+  "version": "1.0.0",
+  "items": [
+    {
+      "id": "showcase-img-01",
+      "mode": "image",
+      "title": "Brutalist Lunar Observatory",
+      "prompt": "A solitary architect surveying a brutalist concrete observatory under a twin moon, Hasselblad 80mm f/2.8, atmospheric cosmic dust, deep volumetric shadows",
+      "aspectRatio": "16:9",
+      "width": 1344,
+      "height": 768,
+      "imageUrl": "/showcase/images/cinematic_brutalist_observatory.svg",
+      "providerId": "showcase",
+      "seed": 84920412,
+      "createdAt": "2026-10-10T12:00:00.000Z",
+      "isDemoPreset": true,
+      "metadata": {
+        "lens": "80mm Hasselblad",
+        "aesthetic": "Cinematic Editorial",
+        "lighting": "Atmospheric Rim"
+      }
+    },
+    {
+      "id": "showcase-img-02",
+      "mode": "image",
+      "title": "High-Couture Monolith Silhouette",
+      "prompt": "Haute-couture sculptural obsidian silhouette against high-contrast monochrome studio backdrop, editorial Leica Monochrom grain, dramatic chiaroscuro",
+      "aspectRatio": "1:1",
+      "width": 1024,
+      "height": 1024,
+      "imageUrl": "/showcase/images/editorial_obsidian_portrait.svg",
+      "providerId": "showcase",
+      "seed": 29401823,
+      "createdAt": "2026-10-10T12:05:00.000Z",
+      "isDemoPreset": true,
+      "metadata": {
+        "lens": "35mm Prime",
+        "aesthetic": "Editorial Noir",
+        "lighting": "Chiaroscuro"
+      }
+    },
+    {
+      "id": "showcase-prod-01",
+      "mode": "product",
+      "title": "Tactile Titanium Haptic Synthesizer",
+      "prompt": "Minimalist portable haptic audio synthesizer with milled mechanical switches, grade 5 brushed titanium, precision knurling",
+      "aspectRatio": "16:9",
+      "width": 1344,
+      "height": 768,
+      "imageUrl": "/showcase/products/titanium_haptic_synthesizer.svg",
+      "providerId": "showcase",
+      "seed": 77192843,
+      "createdAt": "2026-10-10T12:10:00.000Z",
+      "isDemoPreset": true,
+      "parameters": {
+        "material": "Brushed Titanium",
+        "finish": "Matte Anodized",
+        "lighting": "Rim Noir",
+        "perspective": "Hero Front 3/4"
+      }
+    },
+    {
+      "id": "showcase-prod-02",
+      "mode": "product",
+      "title": "Monolithic Matte Ceramic Brewer",
+      "prompt": "Seamless architectural manual coffee brewer, Apple-Braun minimalism, non-reflective white technical ceramic, machined brass dial",
+      "aspectRatio": "1:1",
+      "width": 1024,
+      "height": 1024,
+      "imageUrl": "/showcase/products/matte_ceramic_aeropress.svg",
+      "providerId": "showcase",
+      "seed": 51928374,
+      "createdAt": "2026-10-10T12:15:00.000Z",
+      "isDemoPreset": true,
+      "parameters": {
+        "material": "Matte Ceramic",
+        "finish": "Satin Matte",
+        "lighting": "Studio Softbox",
+        "perspective": "Profile Silhouette"
+      }
+    }
+  ]
+}
