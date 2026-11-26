@@ -1,38 +1,44 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 
-const instrumentSerif = Instrument_Serif({
+const inter = Inter({
   subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
+  variable: "--font-inter",
   display: "swap",
-});
-
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-plus-jakarta",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-jetbrains-mono",
-  display: "swap",
+  weight: ["300", "400", "600", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "IMAGINE — From Words to Worlds | The Obsidian Atelier",
-  description: "An immersive AI creation studio where natural language prompts transform into cinematic images and industrial product concepts.",
-  keywords: ["AI Image Generation", "Industrial Design", "Concept Prototyping", "Obsidian Atelier", "Creative Studio"],
-  authors: [{ name: "IMAGINE Studio" }],
+  title: "Gopal Krishna | Full-Stack Developer",
+  description: "Computer Science student focused on building practical full-stack applications, scalable backend systems, and responsive digital experiences.",
+  keywords: [
+    "Gopal Krishna",
+    "Full-Stack Developer",
+    "Python",
+    "FastAPI",
+    "React",
+    "TypeScript",
+    "PostgreSQL",
+    "REST APIs",
+    "Docker",
+    "Software Engineer",
+    "Portfolio"
+  ],
+  authors: [{ name: "Gopal Krishna" }],
+  icons: {
+    icon: "/favicon.svg",
+  },
+  openGraph: {
+    title: "Gopal Krishna | Full-Stack Developer",
+    description: "Building practical full-stack applications and developing strong software engineering fundamentals.",
+    type: "website",
+    locale: "en_US",
+  },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#08090C",
+  themeColor: "#000000",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
@@ -44,11 +50,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`dark ${instrumentSerif.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
-    >
-      <body className="bg-surface-void text-atelier-primary font-sans antialiased selection:bg-accent-image selection:text-surface-void">
+    <html lang="en" className={`dark ${inter.variable} scroll-smooth`}>
+      <body className="bg-apple-black text-apple-primary font-sans antialiased selection:bg-apple-blue selection:text-white">
         {children}
       </body>
     </html>
