@@ -57,3 +57,6 @@ ehthumbs.db
 # TypeScript cache
 *.tsbuildinfo
 .originkit/
+
+# Local verification reports & Playwright screenshots
+/reports/
