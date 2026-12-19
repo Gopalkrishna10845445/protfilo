@@ -26,6 +26,9 @@ const fragmentMono = Fragment_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://protfilo-delta.vercel.app"),
+  alternates: {
+    canonical: "/",
+  },
   title: {
     default: "Gopal Krishna | Full-Stack Developer",
     template: "%s | Gopal Krishna",
