@@ -1,160 +1,121 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { ArrowDownToLine, Menu, X } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { ArrowUpRight } from "lucide-react";
+import { PROFILE } from "@/data/portfolio";
+import { GkMonogram } from "@/components/identity/GkMonogram";
+import { useActiveSection } from "@/hooks/useActiveSection";
 
-interface NavItem {
-  label: string;
-  href: string;
-}
+const ORDERED_SECTIONS = ["hero", "work", "about", "contact"] as const;
 
-const navItems: NavItem[] = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Projects", href: "#projects" },
-  { label: "Resume", href: "#resume" },
-  { label: "Contact", href: "#contact" },
-];
+const SECTIONS = [
+  { id: "work", label: "Work", href: "#work" },
+  { id: "about", label: "About", href: "#about" },
+  { id: "contact", label: "Contact", href: "#contact" },
+] as const;
 
+/**
+ * Floating glass pill navigation matching reference behaviour:
+ * - Desktop (>=810px): 480x64px, blur(40px), hidden above hero at scrollY=0, revealed at top-6 on scroll.
+ * - Mobile (<=809px): compact pinned horizontal pill (56px high, top 8px), no hamburger drawer.
+ */
 export function Navbar() {
-  const [activeSection, setActiveSection] = useState<string>("home");
-  const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
-  const [scrolled, setScrolled] = useState<boolean>(false);
+  const [visibleOnDesktop, setVisibleOnDesktop] = useState(false);
+  const activeSection = useActiveSection(ORDERED_SECTIONS, "hero");
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+    let rafId: number | null = null;
 
-      // Section spy
-      const sections = ["home", "about", "skills", "projects", "resume", "contact"];
-      const scrollPos = window.scrollY + 120;
+    const syncVisibility = () => {
+      rafId = null;
+      const y = window.scrollY || document.documentElement.scrollTop || 0;
+      setVisibleOnDesktop(y > 180);
+    };
 
-      for (const section of sections) {
-        const el = document.getElementById(section);
-        if (el) {
-          const top = el.offsetTop;
-          const height = el.offsetHeight;
-          if (scrollPos >= top && scrollPos < top + height) {
-            setActiveSection(section);
-            break;
-          }
-        }
+    const onScroll = () => {
+      if (rafId === null) {
+        rafId = requestAnimationFrame(syncVisibility);
       }
     };
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
+    syncVisibility();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+      }
+    };
   }, []);
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-apple-black/80 backdrop-blur-xl border-b border-apple-hairline"
-          : "bg-apple-black/40 backdrop-blur-md border-b border-transparent"
-      }`}
+      className={`fixed left-1/2 -translate-x-1/2 z-50 transition-all duration-300 ease-out
+        top-2 w-[calc(100%-16px)] max-w-[440px]
+        tablet:w-[480px] tablet:max-w-[480px]
+        ${
+          visibleOnDesktop
+            ? "tablet:top-6 tablet:translate-y-0 tablet:opacity-100 tablet:pointer-events-auto"
+            : "tablet:top-6 tablet:-translate-y-28 tablet:opacity-0 tablet:pointer-events-none focus-within:tablet:translate-y-0 focus-within:tablet:opacity-100 focus-within:tablet:pointer-events-auto"
+        }`}
     >
-      <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-        {/* Left: Brand Monogram & Name */}
+      <nav
+        aria-label="Primary Navigation"
+        className="liquid-glass-nav flex items-center justify-between h-[56px] tablet:h-[64px] px-5 tablet:px-8 rounded-pill"
+      >
+        {/* Monogram Logo */}
         <a
-          href="#home"
-          className="flex items-center gap-3 text-apple-primary hover:text-white transition-opacity group"
-          aria-label="Gopal Krishna - Home"
+          href="#hero"
+          aria-label="Gopal Krishna - Back to top"
+          className="shrink-0 w-9 h-9 flex items-center justify-center rounded-md hover:opacity-85 transition-opacity"
         >
-          <span className="font-sans font-bold text-lg tracking-tight text-white group-hover:text-apple-blue-dark transition-colors">
-            GK
-          </span>
-          <span className="h-4 w-[1px] bg-white/20" aria-hidden="true" />
-          <span className="font-sans font-medium text-sm text-apple-secondary group-hover:text-white transition-colors">
-            Gopal Krishna
-          </span>
+          <GkMonogram variant="nav" />
         </a>
 
-        {/* Center: Desktop Navigation Links */}
-        <nav className="hidden md:flex items-center gap-8" aria-label="Primary Navigation">
-          {navItems.map((item) => {
-            const sectionId = item.href.replace("#", "");
-            const isActive = activeSection === sectionId;
-            return (
-              <a
-                key={item.href}
-                href={item.href}
-                className={`relative py-1 text-[13px] font-normal transition-colors ${
-                  isActive
-                    ? "text-white"
-                    : "text-apple-secondary hover:text-white"
-                }`}
-              >
-                {item.label}
-                {isActive && (
-                  <span
-                    className="absolute -bottom-1 left-0 right-0 h-[2px] bg-apple-blue-dark rounded-full transition-all"
-                  />
-                )}
-              </a>
-            );
-          })}
-        </nav>
+        {/* Hairline Divider */}
+        <span
+          className="w-[1px] h-4 bg-white/[0.96] opacity-[0.14] shrink-0"
+          aria-hidden="true"
+        />
 
-        {/* Right: View Resume Pill CTA */}
-        <div className="hidden md:flex items-center">
-          <a
-            href="#resume"
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-apple-pill border border-white/20 hover:border-white/40 text-xs font-normal text-white hover:bg-white/5 transition-all apple-btn-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-apple-blue"
-          >
-            <span>View Resume</span>
-            <ArrowDownToLine size={13} className="text-apple-secondary" />
-          </a>
-        </div>
+        {/* Anchor Navigation Links */}
+        {SECTIONS.map((item) => {
+          const isActive = activeSection === item.id;
+          return (
+            <a
+              key={item.id}
+              href={item.href}
+              className={`relative flex flex-col items-center justify-center min-h-[36px] px-1.5 py-1 text-[13px] tablet:text-[14px] leading-[28px] transition-colors whitespace-nowrap ${
+                isActive
+                  ? "text-white/[0.96] font-medium"
+                  : "text-white/[0.64] hover:text-white/[0.96]"
+              }`}
+            >
+              <span>{item.label}</span>
+              {isActive && (
+                <span
+                  className="block absolute bottom-[2px] tablet:bottom-0 w-1 h-1 tablet:w-1.5 tablet:h-1.5 rounded-full bg-white/[0.96]"
+                  aria-hidden="true"
+                />
+              )}
+            </a>
+          );
+        })}
 
-        {/* Mobile Menu Toggle */}
-        <button
-          type="button"
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden p-2 text-apple-secondary hover:text-white rounded-lg focus:outline-none"
-          aria-expanded={mobileMenuOpen}
-          aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+        {/* External Resume PDF Link */}
+        <a
+          href={PROFILE.resumeUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-0.5 min-h-[36px] px-1.5 py-1 text-[13px] tablet:text-[14px] leading-[28px] text-white/[0.64] hover:text-white/[0.96] transition-colors whitespace-nowrap"
         >
-          {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
-        </button>
-      </div>
-
-      {/* Mobile Drawer Menu */}
-      {mobileMenuOpen && (
-        <div className="md:hidden bg-apple-tile-1/95 backdrop-blur-2xl border-b border-apple-hairline px-6 py-6 transition-all animate-fadeIn">
-          <nav className="flex flex-col space-y-4" aria-label="Mobile Navigation">
-            {navItems.map((item) => {
-              const sectionId = item.href.replace("#", "");
-              const isActive = activeSection === sectionId;
-              return (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`text-base font-normal py-2 border-b border-white/5 flex items-center justify-between ${
-                    isActive ? "text-apple-blue-dark font-medium" : "text-apple-secondary"
-                  }`}
-                >
-                  <span>{item.label}</span>
-                  {isActive && <span className="w-1.5 h-1.5 rounded-full bg-apple-blue-dark" />}
-                </a>
-              );
-            })}
-            <div className="pt-4">
-              <a
-                href="#resume"
-                onClick={() => setMobileMenuOpen(false)}
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-apple-pill bg-white/10 border border-white/20 text-sm font-medium text-white hover:bg-white/15 transition-all"
-              >
-                <span>View Resume</span>
-                <ArrowDownToLine size={15} />
-              </a>
-            </div>
-          </nav>
-        </div>
-      )}
+          <span>Resume</span>
+          <ArrowUpRight size={14} className="opacity-80" aria-hidden="true" />
+        </a>
+      </nav>
     </header>
   );
 }

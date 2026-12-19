@@ -1,192 +1,143 @@
 "use client";
 
 import React, { useState } from "react";
-import { Mail, Send, CheckCircle2 } from "lucide-react";
-import { GithubIcon, LinkedinIcon } from "../icons/TechIcons";
-import ScrambleText from "@/components/originkit/ui/scrambletext";
+import { Check, Copy, FileText, ArrowUpRight, Mail } from "lucide-react";
+import { PROFILE } from "@/data/portfolio";
+import { GithubIcon, LinkedinIcon } from "@/components/icons/TechIcons";
+import { Magnetic } from "@/components/motion/Magnetic";
 
+/**
+ * Contact closing section (replaces separate conventional footer, matching reference #contact):
+ * - 1000px container, padding 120px 0 200px
+ * - Desktop (>=810px): 2 icons (GitHub, LinkedIn) + 360x80 "Email me" pill + 2 icons (Resume, Mail) in 1 row
+ * - Mobile (<810px): Row 1 = full-width max-328x64 "Email me" pill, Row 2 = four 64x64 circular icons
+ * - DOM / Tab order: Email pill first, followed by the 4 circular icon links
+ */
 export function ContactSection() {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [subject, setSubject] = useState("");
-  const [message, setMessage] = useState("");
-  const [submitted, setSubmitted] = useState(false);
+  const [copied, setCopied] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email || !message) return;
-
-    // Trigger direct client mailto link
-    const mailtoUrl = `mailto:gopal.krishna10845445@gmail.com?subject=${encodeURIComponent(
-      subject || `Portfolio Inquiry from ${name}`
-    )}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`)}`;
-
-    window.location.href = mailtoUrl;
-    setSubmitted(true);
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(PROFILE.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      window.location.href = `mailto:${PROFILE.email}`;
+    }
   };
 
   return (
-    <section id="contact" className="py-24 bg-apple-tile-1 border-t border-apple-hairline">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-          {/* Left Column: Direct Outreach Info */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="flex items-center gap-3">
-              <span className="w-6 h-[2px] bg-apple-blue-dark rounded-full" aria-hidden="true" />
-              <span className="text-xs font-semibold tracking-widest uppercase text-apple-blue-dark font-mono">
-                <ScrambleText text="05 / CONTACT" speed={35} triggerOnView={true} />
+    <section
+      id="contact"
+      aria-labelledby="contact-heading"
+      className="relative z-10 mx-auto w-full max-w-[1000px] px-4 tablet:px-6 desktop:px-0 pt-[120px] pb-[160px] tablet:pb-[200px] flex flex-col items-center text-center"
+    >
+      <div className="space-y-3 max-w-[720px]">
+        <h2
+          id="contact-heading"
+          className="font-display font-normal text-ink-primary text-[40px] leading-[48px] tablet:text-[56px] tablet:leading-[60px] desktop:text-[64px] desktop:leading-[64px] tracking-[-0.4px]"
+        >
+          Your turn. Say hello
+        </h2>
+        <p className="text-[16px] leading-[28px] tablet:text-[18px] tablet:leading-[30px] text-ink-secondary">
+          Open to software engineering internships, full-stack roles, or technical collaborations.
+        </p>
+      </div>
+
+      {/* Interactive Contact Row:
+          DOM/Tab order = Email pill first, then GitHub, LinkedIn, Resume, Mail.
+          Visual desktop (>=810px) order via tablet:order-* = [GitHub, LinkedIn, Email pill, Resume, Mail]. */}
+      <div className="mt-14 w-full flex flex-wrap tablet:flex-nowrap items-center justify-center gap-x-2 min-[360px]:gap-x-4 gap-y-4 tablet:gap-4 desktop:gap-6">
+        {/* Tab stop 1 (Mobile Row 1 max-w-328x64, Desktop Center 360x80) */}
+        <div className="w-full flex justify-center tablet:w-auto tablet:order-3">
+          <Magnetic
+            maxOffset={8}
+            className="w-full max-w-[328px] tablet:w-[360px] tablet:max-w-[360px]"
+          >
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              aria-label={`Copy email address ${PROFILE.email}`}
+              className="liquid-glass-pill group relative overflow-hidden w-full h-[64px] tablet:h-[80px] px-6 tablet:px-8 rounded-pill flex items-center justify-center text-ink-primary cursor-pointer"
+            >
+              <span className="sr-only" aria-live="polite">
+                {copied ? `Copied ${PROFILE.email} to clipboard` : ""}
               </span>
-            </div>
 
-            <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-white leading-tight">
-              Have an idea or opportunity? Let&apos;s connect.
-            </h2>
-
-            <p className="text-apple-secondary text-base leading-relaxed">
-              I&apos;m always open to discussing software engineering roles, full-stack development projects, or technical collaborations.
-            </p>
-
-            <div className="pt-4 space-y-4">
-              <a
-                href="mailto:gopal.krishna10845445@gmail.com"
-                className="flex items-center gap-3 text-apple-secondary hover:text-white transition-colors group"
-              >
-                <div className="w-10 h-10 rounded-apple-md bg-white/5 flex items-center justify-center text-apple-blue-dark group-hover:bg-white/10 transition-colors">
-                  <Mail size={18} />
-                </div>
-                <div>
-                  <div className="text-xs text-apple-muted uppercase font-medium">Direct Email</div>
-                  <div className="text-sm font-medium text-white">gopal.krishna10845445@gmail.com</div>
-                </div>
-              </a>
-
-              <a
-                href="https://github.com/Gopalkrishna10845445"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-3 text-apple-secondary hover:text-white transition-colors group"
-              >
-                <div className="w-10 h-10 rounded-apple-md bg-white/5 flex items-center justify-center text-apple-blue-dark group-hover:bg-white/10 transition-colors">
-                  <GithubIcon size={18} />
-                </div>
-                <div>
-                  <div className="text-xs text-apple-muted uppercase font-medium">GitHub</div>
-                  <div className="text-sm font-medium text-white">github.com/Gopalkrishna10845445</div>
-                </div>
-              </a>
-
-              <a
-                href="https://linkedin.com/in/gopal-krishna"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-3 text-apple-secondary hover:text-white transition-colors group"
-              >
-                <div className="w-10 h-10 rounded-apple-md bg-white/5 flex items-center justify-center text-apple-blue-dark group-hover:bg-white/10 transition-colors">
-                  <LinkedinIcon size={18} />
-                </div>
-                <div>
-                  <div className="text-xs text-apple-muted uppercase font-medium">LinkedIn</div>
-                  <div className="text-sm font-medium text-white">linkedin.com/in/gopal-krishna</div>
-                </div>
-              </a>
-            </div>
-          </div>
-
-          {/* Right Column: Clean Minimal Contact Form */}
-          <div className="lg:col-span-7">
-            <div className="p-8 rounded-apple-lg bg-apple-tile-2 border border-apple-hairline">
-              {submitted ? (
-                <div className="py-12 flex flex-col items-center justify-center text-center space-y-4">
-                  <div className="w-12 h-12 rounded-full bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
-                    <CheckCircle2 size={24} />
-                  </div>
-                  <h3 className="text-xl font-semibold text-white">Message Prepared</h3>
-                  <p className="text-sm text-apple-secondary max-w-sm">
-                    Your email client has been opened with your inquiry. You can also reach me directly at{" "}
-                    <span className="text-white font-mono">gopal.krishna10845445@gmail.com</span>.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => setSubmitted(false)}
-                    className="mt-4 px-5 py-2 text-xs font-medium text-apple-blue-dark hover:underline"
-                  >
-                    Send another message
-                  </button>
-                </div>
+              {copied ? (
+                <span className="inline-flex items-center gap-2 text-[16px] leading-[28px] text-white font-medium">
+                  <Check size={18} className="text-emerald-400" aria-hidden="true" />
+                  <span>Copied to clipboard</span>
+                </span>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-5">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div>
-                      <label htmlFor="name" className="block text-xs font-medium text-apple-secondary mb-2">
-                        Your Name
-                      </label>
-                      <input
-                        id="name"
-                        type="text"
-                        required
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
-                        placeholder="John Doe"
-                        className="w-full px-4 py-2.5 rounded-apple-md bg-apple-tile-1 border border-apple-hairline focus:border-apple-blue-dark text-sm text-white placeholder-apple-muted focus:outline-none transition-colors"
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="email" className="block text-xs font-medium text-apple-secondary mb-2">
-                        Your Email
-                      </label>
-                      <input
-                        id="email"
-                        type="email"
-                        required
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        placeholder="name@company.com"
-                        className="w-full px-4 py-2.5 rounded-apple-md bg-apple-tile-1 border border-apple-hairline focus:border-apple-blue-dark text-sm text-white placeholder-apple-muted focus:outline-none transition-colors"
-                      />
-                    </div>
-                  </div>
-
-                  <div>
-                    <label htmlFor="subject" className="block text-xs font-medium text-apple-secondary mb-2">
-                      Subject
-                    </label>
-                    <input
-                      id="subject"
-                      type="text"
-                      value={subject}
-                      onChange={(e) => setSubject(e.target.value)}
-                      placeholder="Project Opportunity / Full-Stack Inquiry"
-                      className="w-full px-4 py-2.5 rounded-apple-md bg-apple-tile-1 border border-apple-hairline focus:border-apple-blue-dark text-sm text-white placeholder-apple-muted focus:outline-none transition-colors"
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="message" className="block text-xs font-medium text-apple-secondary mb-2">
-                      Message
-                    </label>
-                    <textarea
-                      id="message"
-                      required
-                      rows={4}
-                      value={message}
-                      onChange={(e) => setMessage(e.target.value)}
-                      placeholder="Tell me about your project, team, or opportunity..."
-                      className="w-full px-4 py-2.5 rounded-apple-md bg-apple-tile-1 border border-apple-hairline focus:border-apple-blue-dark text-sm text-white placeholder-apple-muted focus:outline-none transition-colors resize-none"
-                    />
-                  </div>
-
-                  <button
-                    type="submit"
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-apple-pill bg-apple-blue hover:bg-apple-blue-focus text-white text-sm font-medium transition-all apple-btn-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-apple-blue"
-                  >
-                    <span>Send Message</span>
-                    <Send size={15} />
-                  </button>
-                </form>
+                <span className="relative h-[30px] w-full overflow-hidden flex items-center justify-center">
+                  <span className="inline-flex items-center gap-2 text-[17px] tablet:text-[18px] leading-[30px] text-ink-primary transition-transform duration-300 ease-out group-hover:-translate-y-[34px] group-focus-visible:-translate-y-[34px]">
+                    <span>Email me</span>
+                    <Copy size={15} className="opacity-60" aria-hidden="true" />
+                  </span>
+                  <span className="absolute inset-0 inline-flex items-center justify-center text-[14px] tablet:text-[15px] leading-[30px] text-ink-primary translate-y-[34px] transition-transform duration-300 ease-out group-hover:translate-y-0 group-focus-visible:translate-y-0 truncate">
+                    {PROFILE.email}
+                  </span>
+                </span>
               )}
-            </div>
-          </div>
+            </button>
+          </Magnetic>
         </div>
+
+        {/* Tab stop 2 (Desktop pos 1) */}
+        <a
+          href={PROFILE.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub profile"
+          className="liquid-glass-pill shrink-0 tablet:order-1 w-16 h-16 tablet:w-[80px] tablet:h-[80px] rounded-pill flex items-center justify-center text-ink-primary hover:-translate-y-0.5"
+        >
+          <GithubIcon size={24} />
+        </a>
+
+        {/* Tab stop 3 (Desktop pos 2) */}
+        <a
+          href={PROFILE.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn profile"
+          className="liquid-glass-pill shrink-0 tablet:order-2 w-16 h-16 tablet:w-[80px] tablet:h-[80px] rounded-pill flex items-center justify-center text-ink-primary hover:-translate-y-0.5"
+        >
+          <LinkedinIcon size={24} />
+        </a>
+
+        {/* Tab stop 4 (Desktop pos 4) */}
+        <a
+          href={PROFILE.resumeUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="View Resume PDF"
+          className="liquid-glass-pill shrink-0 tablet:order-4 w-16 h-16 tablet:w-[80px] tablet:h-[80px] rounded-pill flex items-center justify-center text-ink-primary hover:-translate-y-0.5"
+        >
+          <FileText size={24} aria-hidden="true" />
+        </a>
+
+        {/* Tab stop 5 (Desktop pos 5 - Email app link from PROFILE.email) */}
+        <a
+          href={`mailto:${PROFILE.email}`}
+          aria-label={`Send email to ${PROFILE.email}`}
+          className="liquid-glass-pill shrink-0 tablet:order-5 w-16 h-16 tablet:w-[80px] tablet:h-[80px] rounded-pill flex items-center justify-center text-ink-primary hover:-translate-y-0.5"
+        >
+          <Mail size={24} aria-hidden="true" />
+        </a>
+      </div>
+
+      {/* Reliable Mailto Fallback + Subtle Identity Line */}
+      <div className="mt-8 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[14px] text-ink-muted">
+        <a
+          href={`mailto:${PROFILE.email}`}
+          className="inline-flex items-center gap-1.5 whitespace-nowrap text-ink-secondary hover:text-ink-primary transition-colors underline decoration-white/20 underline-offset-4"
+        >
+          <span>Open in mail client</span>
+          <ArrowUpRight size={14} className="shrink-0" aria-hidden="true" />
+        </a>
+        <span aria-hidden="true">·</span>
+        <span className="break-all">{PROFILE.email}</span>
       </div>
     </section>
   );
